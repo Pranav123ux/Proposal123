@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Something For You 🌸</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+
+    background:
+    linear-gradient(135deg,#ffd1dc,#ffe6ee,#fff0f5);
+}
+
+.card{
+    width:90%;
+    max-width:470px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    color:#5a3040;
+
+    background:rgba(255,255,255,.55);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+
+    box-shadow:
+    0 15px 40px rgba(120,50,80,.2);
+
+    animation:appear .8s ease;
+}
+
+h1{
+    font-size:30px;
+    color:#d94f7c;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.7;
+}
+
+button{
+    border:none;
+    border-radius:30px;
+
+    padding:14px 28px;
+
+    margin:9px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:#e66b91;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    position:relative;
+}
+
+.flower{
+    position:fixed;
+
+    top:-40px;
+
+    font-size:25px;
+
+    pointer-events:none;
+
+    animation:fall linear forwards;
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+@keyframes fall{
+
+    to{
+        transform:
+        translateY(110vh)
+        rotate(360deg);
+
+        opacity:0;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="card" id="page">
+
+    <h1>🌸 Hey, You...</h1>
+
+    <p>
+
+        If you're reading this,
+        it means you decided to open
+        something I made just for you. 😊<br><br>
+
+        I could've simply sent you a message...
+
+        <br><br>
+
+        But where's the fun in that? 🌷
+
+    </p>
+
+    <button onclick="pageTwo()">
+        Open It 🌸
+    </button>
+
+</div>
+
+
+<script>
+
+
+function pageTwo(){
+
+    document.getElementById("page").innerHTML = `
+
+        <h1>🌷 A Little Secret</h1>
+
+        <p>
+
+            There are some people you meet
+            and immediately forget...<br><br>
+
+            And then there are people who
+            somehow become part of your
+            everyday thoughts. 💭<br><br>
+
+            You somehow became the second one. ❤️<br><br>
+
+            And honestly,
+            I'm pretty happy about it.
+
+        </p>
+
+        <button onclick="pageThree()">
+            Keep Going 🌸
+        </button>
+
+    `;
+
+}
+
+
+function pageThree(){
+
+    document.getElementById("page").innerHTML = `
+
+        <h1>🌙 One Honest Moment</h1>
+
+        <p>
+
+            I don't want to write some
+            huge complicated paragraph.<br><br>
+
+            I just want you to know that
+            talking to you makes my days
+            a little better. 🌷<br><br>
+
+            Your presence,
+            your personality,
+            and all those little things
+            that make you <i>you</i>...
+            I genuinely appreciate them. ❤️<br><br>
+
+            And now I think
+            it's time I ask you something.
+
+        </p>
+
+        <button onclick="proposal()">
+            Find Out 🌸
+        </button>
+
+    `;
+
+}
+
+
+function proposal(){
+
+    document.getElementById("page").innerHTML = `
+
+        <h1>🌸 So... Here It Is</h1>
+
+        <p>
+
+            I've thought about this
+            more times than I probably should have. 😭<br><br>
+
+            But sometimes you just have
+            to be honest about what you feel.
+
+            <br><br>
+
+            <strong>
+                Would you like to be my girlfriend? ❤️
+            </strong>
+
+            <br><br>
+
+            No pressure.
+            I just wanted you to know
+            how I feel.
+
+        </p>
+
+        <button onclick="yes()">
+            🌷 Yes
+        </button>
+
+        <button id="noBtn"
+                onmouseenter="moveNo()"
+                ontouchstart="moveNo()">
+            🙈 No
+        </button>
+
+        <br>
+
+        <button onclick="needTime()">
+            💭 I need time
+        </button>
+
+    `;
+
+    setupNoButton();
+
+}
+
+
+function setupNoButton(){
+
+    document.addEventListener(
+        "mousemove",
+        avoidNo
+    );
+
+}
+
+
+function avoidNo(e){
+
+    const btn=document.getElementById("noBtn");
+
+    if(!btn) return;
+
+    const rect=btn.getBoundingClientRect();
+
+    const centerX=
+        rect.left + rect.width/2;
+
+    const centerY=
+        rect.top + rect.height/2;
+
+    const distance=Math.sqrt(
+
+        Math.pow(e.clientX-centerX,2)+
+        Math.pow(e.clientY-centerY,2)
+
+    );
+
+    if(distance<120){
+
+        moveNo();
+
+    }
+
+}
+
+
+function moveNo(){
+
+    const btn=
+        document.getElementById("noBtn");
+
+    if(!btn) return;
+
+    const maxX=
+        window.innerWidth-
+        btn.offsetWidth-
+        20;
+
+    const maxY=
+        window.innerHeight-
+        btn.offsetHeight-
+        20;
+
+    const x=
+        Math.max(10,Math.random()*maxX);
+
+    const y=
+        Math.max(10,Math.random()*maxY);
+
+    btn.style.position="fixed";
+
+    btn.style.left=x+"px";
+
+    btn.style.top=y+"px";
+
+}
+
+
+function yes(){
+
+    document.getElementById("page").innerHTML = `
+
+        <h1>🌸 You Said Yes! 🌸</h1>
+
+        <p>
+
+            Okay... I can't lie,
+            I'm smiling like an idiot right now. 😭❤️<br><br>
+
+            Thank you. Seriously. 🌷<br><br>
+
+            Here's to all the laughs,
+            random conversations,
+            memories,
+            and everything that comes next. ✨<br><br>
+
+            I'm really happy it's you.
+
+        </p>
+
+    `;
+
+    flowers();
+
+}
+
+
+function needTime(){
+
+    document.getElementById("page").innerHTML = `
+
+        <h1>🌷 Take Your Time</h1>
+
+        <p>
+
+            You don't have to answer right away. 😊<br><br>
+
+            Think about it,
+            take your time,
+            and be honest with yourself.<br><br>
+
+            Whatever your answer,
+            I'm glad I got the courage
+            to tell you how I feel. ❤️
+
+        </p>
+
+    `;
+
+}
+
+
+function flowers(){
+
+    const flowers=[
+        "🌸",
+        "🌷",
+        "🌺",
+        "🌼",
+        "💮"
+    ];
+
+    for(let i=0;i<50;i++){
+
+        const flower=
+            document.createElement("div");
+
+        flower.className="flower";
+
+        flower.innerHTML=
+            flowers[
+                Math.floor(
+                    Math.random()*flowers.length
+                )
+            ];
+
+        flower.style.left=
+            Math.random()*100+"vw";
+
+        flower.style.animationDuration=
+            (3+Math.random()*4)+"s";
+
+        flower.style.animationDelay=
+            Math.random()*2+"s";
+
+        document.body.appendChild(flower);
+
+        setTimeout(()=>{
+
+            flower.remove();
+
+        },8000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
